@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Hotel Chandra Bharti — Menu</title>
+<style>
+  :root{
+    --bg:#070707; --muted:#bdb6a9; --gold:#d4af37; --card:rgba(20,20,20,0.55);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter,system-ui, -apple-system, "Segoe UI", Roboto, Arial; background:linear-gradient(180deg,#050505,#0c0c0c); color:#eee;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold)}
+  /* --- Welcome overlay --- */
+  .welcome{
+    position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.75));
+    z-index:9999;flex-direction:column;padding:32px;text-align:center;
+  }
+  .welcome-card{
+    background:linear-gradient(180deg,#0f0f0f,#0b0b0b);
+    border-radius:18px;padding:28px 30px;width:min(880px,94%);box-shadow:0 30px 80px rgba(0,0,0,0.7);
+    border:1px solid rgba(212,175,55,0.08);
+  }
+  .welcome-logo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:6px solid rgba(212,175,55,0.12); margin:0 auto 16px; display:block}
+  .welcome h1{margin:0;font-size:34px;letter-spacing:0.6px;color:#fff}
+  .welcome p{color:var(--muted);margin:12px 0 22px}
+  .btn-primary{
+    background:linear-gradient(90deg,var(--gold), #c9a738);
+    color:#0b0b0b;border:none;padding:12px 18px;border-radius:10px;font-weight:700;
+    cursor:pointer;box-shadow:0 10px 30px rgba(212,175,55,0.08);
+  }
+  .btn-secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px;border-radius:8px;cursor:pointer;margin-left:10px}
+
+  /* --- main layout --- */
+  header{padding:20px 18px;border-bottom:1px solid rgba(255,255,255,0.02)}
+  .container{max-width:1100px;margin:0 auto;padding:0 18px}
+  .brand{display:flex;align-items:center;gap:16px}
+  .logo-small{width:60px;height:60px;border-radius:12px;object-fit:cover;padding:6px;background:#0c0c0c;border:1px solid rgba(255,255,255,0.02)}
+  .brand h1{margin:0;font-size:20px}
+  .brand .subtitle{color:var(--muted);font-size:13px}
+
+  nav{margin-top:12px}
+  .menu-links{display:flex;gap:12px;flex-wrap:wrap}
+  .menu-links button{background:transparent;border:1px solid rgba(255,255,255,0.03);color:var(--muted);padding:8px 12px;border-radius:9px;cursor:pointer}
+  .menu-links button:hover{color:#fff;background:linear-gradient(90deg, rgba(212,175,55,0.04), rgba(212,175,55,0.02))}
+
+  .layout{display:grid;grid-template-columns:1fr 340px;gap:28px;margin-top:22px;padding:26px 0}
+  @media(max-width:980px){.layout{grid-template-columns:1fr} .sidebar-hide{display:none}}
+
+  .card{background:var(--card);border-radius:16px;padding:20px;border:1px solid rgba(212,175,55,0.06);box-shadow:0 10px 30px rgba(0,0,0,0.6)}
+  .big-logo-wrap{text-align:center;margin-bottom:18px}
+  .big-logo{width:170px;height:170px;border-radius:50%;object-fit:cover;border:6px solid rgba(212,175,55,0.10);display:inline-block}
+  .sections{display:flex;flex-direction:column;gap:18px}
+  .section-title{display:flex;align-items:center;gap:12px}
+  .gold-dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(180deg,var(--gold),#c9a738)}
+  .items{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .item{display:flex;justify-content:space-between;padding:12px;border-radius:10px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));border:1px solid rgba(255,255,255,0.02)}
+  .item .name{font-weight:700}
+  .item .price{color:var(--gold);font-weight:800}
+
+  /* categories row in UI */
+  .categories{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+  .cat-btn{padding:8px 12px;border-radius:9px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);cursor:pointer}
+  .cat-btn.active{background:linear-gradient(90deg, rgba(212,175,55,0.08), rgba(212,175,55,0.02));color:#fff;border-color:rgba(212,175,55,0.12)}
+
+  /* sidebar */
+  aside .card{padding:18px;text-align:center}
+  .sidebar-logo{width:110px;height:110px;border-radius:50%;object-fit:cover;margin:0 auto 10px;border:4px solid rgba(212,175,55,0.06)}
+  .muted{color:var(--muted);font-size:14px}
+
+  footer{text-align:center;color:var(--muted);padding:20px 0;margin-top:14px}
+
+  /* small screens */
+  @media(max-width:520px){
+    .big-logo{width:140px;height:140px}
+    .welcome h1{font-size:28px}
+  }
+</style>
+</head>
+<body>
+
+<!-- WELCOME OVERLAY -->
+<div id="welcome" class="welcome" aria-hidden="false">
+  <div class="welcome-card" role="dialog" aria-modal="true">
+    <img src="logo.png" class="welcome-logo" alt="Hotel logo">
+    <h1>Welcome to<br>Hotel Chandra Bharti</h1>
+    <p style="max-width:720px;margin:8px auto 18px;color:var(--muted)">
+      Experience our delicious menu — click below to explore the Hotel Menu.
+    </p>
+    <div>
+      <button id="openMenuBtn" class="btn-primary">Hotel Menu</button>
+      <button id="skipBtn" class="btn-secondary" style="display:none">Skip</button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN PAGE -->
+<header>
+  <div class="container">
+    <div class="brand">
+      <img src="logo.png" class="logo-small" alt="logo">
+      <div>
+        <h1>Hotel Chandra Bharti</h1>
+        <div class="subtitle">Fine dining • <strong style="color:var(--gold)">9939328151</strong></div>
+      </div>
+    </div>
+
+    <nav>
+      <div class="menu-links" style="margin-top:12px;">
+        <button id="openWelcome" class="btn-secondary">Welcome</button>
+        <a href="#starters" style="display:inline-block;margin-left:8px;color:var(--muted);text-decoration:none">Jump to Starters</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="layout">
+
+    <!-- left: Menu content -->
+    <section>
+      <div class="card">
+        <div class="categories" id="categoryRow">
+          <!-- category buttons will be inserted here -->
+        </div>
+
+        <div class="sections" id="contentArea">
+          <!-- items will show here -->
+          <div style="text-align:center;color:var(--muted);padding:18px">Select a category above to view items.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- right: sidebar -->
+    <aside class="sidebar-hide">
+      <div class="card">
+        <img src="logo.png" class="sidebar-logo" alt="logo">
+        <div style="text-align:left">
+          <strong>Contact</strong>
+          <div class="muted">9939328151, 9934413383</div>
+
+          <strong style="margin-top:12px;display:block">Address</strong>
+          <div class="muted">Hotel Chandra Bharti</div>
+
+          <strong style="margin-top:12px;display:block">Open Hours</strong>
+          <div class="muted">Breakfast — 7:00am to 11:00am<br>Lunch — 12:00pm to 4:00pm<br>Dinner — 7:00pm to 11:30pm</div>
+
+          <div style="margin-top:12px">
+            <a href="restro_menu_final.pdf" download style="color:var(--gold);text-decoration:underline">Download Full Menu PDF</a><br>
+            <a href="south_indian_menu.pdf" download style="color:var(--gold);text-decoration:underline">Download South Indian PDF</a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer>
+  <small>© Hotel Chandra Bharti — All Rights Reserved</small>
+</footer>
+
+<script>
+/* ===== Data: categories + items (you can edit these) =====
+   I populated items from your uploaded PDF/menu texts.
+*/
+const menuData = {
+  "Starter": [
+    {name:"Veg Chilli", price:"140"}, {name:"Paneer Chilli", price:"160"},
+    {name:"Mushroom Chilli", price:"180"}, {name:"Baby Corn Chilli", price:"180"},
+    {name:"Soya Chilli", price:"120"}, {name:"Chana Chilli", price:"120"},
+    {name:"Veg Manchurian", price:"160"}, {name:"Paneer Manchurian", price:"200"},
+    {name:"Paneer 65", price:"220"}, {name:"Chicken 65", price:"250"}
+  ],
+  "Noodles": [
+    {name:"Veg Noodles", price:"60 / 100"}, {name:"Veg Mix Noodles", price:"110 / 200"},
+    {name:"Egg Noodles", price:"80 / 150"}, {name:"Paneer Noodles", price:"100 / 180"},
+    {name:"Chicken Noodles", price:"100 / 180"}
+  ],
+  "Pakoda": [
+    {name:"Paneer Pakoda (8 pcs)", price:"180"}, {name:"Veg Pakoda", price:"160"},
+    {name:"Onion Pakoda", price:"120"}, {name:"Chicken Pakoda (Bone)", price:"210"},
+    {name:"Paneer Crispy", price:"220"}
+  ],
+  "Veg": [
+    {name:"Mix Veg", price:"130"}, {name:"Paneer Butter Masala", price:"200"},
+    {name:"Palak Paneer", price:"240"}, {name:"Veg Kadai", price:"180"},
+    {name:"Aloo Gobi Masala", price:"110"}
+  ],
+  "Veg Tandoor": [
+    {name:"Paneer Tikka (8 pcs)", price:"290"}, {name:"Paneer Malai Tikka (8 pcs)", price:"280"},
+    {name:"Mushroom Tikka (8 pcs)", price:"290"}, {name:"Veg Seekh Kabab (8 pcs)", price:"250"}
+  ],
+  "Non-Veg": [
+    {name:"Chicken Tandoori (Full)", price:"450"}, {name:"Chicken Tikka (8 pcs)", price:"320"},
+    {name:"Chicken Curry (4P)", price:"300 / 550"}, {name:"Fish Fry (2/4P)", price:"260 / 500"},
+    {name:"Egg Curry (2/4P)", price:"60 / 110"}
+  ],
+  "South Indian": [
+    // extracted items from your south indian pdf
+    {name:"Plain Dosa", price:"50"}, {name:"Plain Onion Dosa", price:"60"},
+    {name:"Plain Butter Dosa", price:"60"}, {name:"Masala Dosa", price:"70"},
+    {name:"Masala Butter Dosa", price:"80"}, {name:"Paper Sada Dosa", price:"90"},
+    {name:"Uttapam", price:"100"}, {name:"Idli (2P)", price:"50"}, {name:"Vada (2P)", price:"50"}
+  ],
+  "PDFs": [
+    // dummy entry, will render PDF links in UI instead of items
+  ]
+};
+
+// categories order
+const categories = ["Starter","Noodles","Pakoda","Veg","Veg Tandoor","Non-Veg","South Indian","PDF Menu"];
+
+const categoryRow = document.getElementById('categoryRow');
+const contentArea = document.getElementById('contentArea');
+
+function createCategoryButtons(){
+  categories.forEach(cat=>{
+    const b = document.createElement('button');
+    b.className = 'cat-btn';
+    b.innerText = cat;
+    b.onclick = ()=> { selectCategory(cat); setActiveButton(b); };
+    categoryRow.appendChild(b);
+  });
+}
+
+function setActiveButton(btn){
+  document.querySelectorAll('.cat-btn').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function selectCategory(cat){
+  contentArea.innerHTML = ''; // clear
+  if(cat === 'PDF Menu' || cat === 'PDFs'){
+    const box = document.createElement('div');
+    box.className = 'section-title';
+    box.innerHTML = '<div class="gold-dot"></div><h2>PDF Menu & Downloads</h2>';
+    const card = document.createElement('div');
+    card.className = 'items';
+    const a1 = document.createElement('div');
+    a1.className='item';
+    a1.innerHTML = '<div class="name">Full Menu (PDF)</div><div><a href="restro_menu_final.pdf" target="_blank" style="color:var(--gold)">Open</a></div>';
+    const a2 = document.createElement('div');
+    a2.className='item';
+    a2.innerHTML = '<div class="name">South Indian Menu (PDF)</div><div><a href="south_indian_menu.pdf" target="_blank" style="color:var(--gold)">Open</a></div>';
+    card.appendChild(a1); card.appendChild(a2);
+    contentArea.appendChild(box); contentArea.appendChild(card);
+    return;
+  }
+
+  const box = document.createElement('div');
+  box.className = 'section-title';
+  box.innerHTML = '<div class="gold-dot"></div><h2>' + cat + '</h2>';
+  contentArea.appendChild(box);
+
+  const itemsWrap = document.createElement('div');
+  itemsWrap.className = 'items';
+  const data = menuData[cat] || [];
+  if(data.length === 0){
+    const no = document.createElement('div');
+    no.style.color = 'var(--muted)';
+    no.style.padding = '12px';
+    no.innerText = 'No items found in this category.';
+    itemsWrap.appendChild(no);
+  } else {
+    data.forEach(it=>{
+      const el = document.createElement('div');
+      el.className = 'item';
+      el.innerHTML = '<div class="name">'+escapeHtml(it.name)+'</div><div class="price">'+escapeHtml(it.price)+'</div>';
+      itemsWrap.appendChild(el);
+    });
+  }
+  contentArea.appendChild(itemsWrap);
+}
+
+/* small helper to avoid injection if text edited later */
+function escapeHtml(s){ return (s+'').replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c])); }
+
+/* initial setup */
+createCategoryButtons();
+// auto-select first category
+setTimeout(()=>{ const first = document.querySelector('.cat-btn'); if(first){ first.click(); } }, 200);
+
+/* Welcome overlay controls */
+const welcome = document.getElementById('welcome');
+document.getElementById('openMenuBtn').addEventListener('click', ()=> {
+  welcome.style.transition='opacity .35s ease';
+  welcome.style.opacity='0';
+  setTimeout(()=> welcome.style.display='none', 380);
+});
+document.getElementById('openWelcome').addEventListener('click', ()=> {
+  welcome.style.display='flex'; welcome.style.opacity='1';
+});
+
+/* keyboard escape to close welcome */
+document.addEventListener('keydown', e=>{
+  if(e.key === 'Escape' && welcome.style.display !== 'none'){
+    welcome.style.transition='opacity .25s ease';
+    welcome.style.opacity='0'; setTimeout(()=> welcome.style.display='none', 250);
+  }
+});
+
+/* Optional: deep-link category via URL hash */
+function handleHash(){
+  const hash = (location.hash||'').replace('#','');
+  if(!hash) return;
+  const btn = Array.from(document.querySelectorAll('.cat-btn')).find(b=>b.innerText.toLowerCase().replace(/\s+/g,'-')===hash.toLowerCase());
+  if(btn) btn.click();
+}
+window.addEventListener('hashchange', handleHash);
+handleHash();
+
+</script>
+</body>
+</html>
